@@ -1,0 +1,23 @@
+# Template for ZenKit Android app repositories.
+# Copy the contents into the app repository's .cnb.yml, then replace the Android image with a verified SDK image.
+main:
+  push:
+    - name: android-check
+      docker:
+        image: ubuntu:24.04
+      stages:
+        - name: verify-scaffold
+          script: |
+            test -f settings.gradle.kts
+            test -f app/build.gradle.kts
+            echo "Scaffold check only. Enable ./gradlew check after Android SDK image is configured."
+  pull_request:
+    - name: android-pr-check
+      docker:
+        image: ubuntu:24.04
+      stages:
+        - name: verify-scaffold
+          script: |
+            test -f settings.gradle.kts
+            test -f app/build.gradle.kts
+            echo "PR scaffold check only."
